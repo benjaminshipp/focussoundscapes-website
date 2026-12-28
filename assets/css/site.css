@@ -144,10 +144,8 @@ h3 { font-size: 20px; line-height: 1.25; }
 .contact .btn-row { gap: 12px; }
 .band .btn-sm { min-height: 44px; padding: 0 20px; font-size: 16px; gap: 10px; margin: 0; }
 .btn-sm svg { width: 16px; height: 16px; }
-.asks { list-style: none; width: min(600px, 100%); margin: 20px 0 10px; padding: 0; text-align: left; }
-.asks li { display: grid; gap: 2px; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.asks li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-.asks strong { font-weight: 400; font-size: 18px; color: var(--head); }
+.asks { width: fit-content; max-width: 100%; margin: 14px 0 10px; padding-left: 20px; display: grid; gap: 10px; text-align: left; }
+.asks li::marker { color: var(--accent); }
 
 /* ---------- Terms ---------- */
 

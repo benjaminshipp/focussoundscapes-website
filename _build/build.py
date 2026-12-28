@@ -212,13 +212,13 @@ page("commissions.html", "Commissions | Focus Soundscapes Music",
 # ---------------------------------------------------------------- enquiry
 
 ASKS = [
-    ("Your details", "Your name, company or organisation, and a website or social profile"),
-    ("Project title", "The title or working title"),
-    ("Project type", "Video game, app, film, art installation, audiobook or other"),
-    ("Project description", "A brief explanation of your project including theme, genre &amp; scope"),
-    ("Notes", "Anything else we should know?"),
+    "Your name, company or organisation, and a website or social profile",
+    "Project title or working title",
+    "Project type, such as a video game, app, film, art installation or audiobook",
+    "A brief explanation of your project including theme, genre &amp; scope",
+    "Anything else we should know",
 ]
-asks = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in ASKS)
+asks = "".join(f"<li>{a}</li>" for a in ASKS)
 template = "\r\n\r\n".join(["Name:", "Company or organisation:", "Website or social profile:", "Project title or working title:",
     "Project type (video game, app, film, art installation, audiobook, other):", "Project description (theme, genre and scope):", "Notes:"])
 
@@ -226,7 +226,7 @@ page("enquiry.html", "Enquiry | Focus Soundscapes Music", "Tell us about your pr
   <section class="band top img-enquiry">
     <div class="wrap">
       <h1 class="reveal">Commission enquiry</h1>
-      <p class="sub reveal">Email us with a few details about your project</p>
+      <p class="sub reveal">Email us with these details about your project</p>
       <ul class="asks reveal">{asks}</ul>
       {contact("Commission enquiry", template, "Start your email")}
     </div>
