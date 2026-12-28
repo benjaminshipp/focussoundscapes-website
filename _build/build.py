@@ -158,7 +158,7 @@ page("index.html", "Focus Soundscapes Music",
   <section class="band img-contact" id="contact">
     <div class="wrap">
       <h2 class="reveal">Contact</h2>
-      <p class="sub reveal">For business and general inquiries</p>
+      <p class="sub reveal">For business and general enquiries</p>
       {contact("Focus Soundscapes enquiry")}
     </div>
   </section>
