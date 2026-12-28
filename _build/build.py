@@ -21,6 +21,7 @@ def icon(paths):
             f'stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
 
 
+APPLE = '<svg viewBox="4 2.5 17 19" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.3-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.57-1.2z"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg>'
 
 
@@ -117,7 +118,7 @@ page("index.html", "Focus Soundscapes Music",
       <h1 class="reveal">Alternate states through frequencies…</h1>
       <p class="reveal">Focus Soundscapes (FS) is a sound design project based in Sydney, Australia that produces immersive audio and enveloping ambient music with various sonic qualities which have been proven to boost listener productivity, aid sleep &amp; promote relaxation.</p>
       <p class="reveal">The project provides thousands of hours of ambient audio, all originally produced with over ten years of production experience.</p>
-      <div class="btn-row reveal"><a class="btn" href="https://focusyn.audio/app" rel="noopener">iOS app</a></div>
+      <div class="btn-row reveal"><a class="btn btn-app" href="https://focusyn.audio/app" rel="noopener">{APPLE}Get the iOS app</a></div>
     </div>
   </section>
 
