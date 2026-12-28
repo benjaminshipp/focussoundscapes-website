@@ -7,9 +7,11 @@ so every address matches the old site.
 """
 import hashlib
 import pathlib
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://www.focussoundscapes.com"
+EMAIL = "focussoundscapes@gmail.com"
 YOUTUBE = "https://www.youtube.com/@FocusSoundscapesMusic"
 ASSET_V = hashlib.md5((ROOT / "assets/css/site.css").read_bytes() + (ROOT / "assets/js/site.js").read_bytes()).hexdigest()[:8]
 
@@ -72,39 +74,22 @@ def page(file, title, description, body, base="", index=True):
     (ROOT / file).write_text(html, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- form pieces
+# ---------------------------------------------------------------- email contact
 
-def label(fid, text, required):
-    return f'<label for="{fid}">{text}{" <span class=req>(required)</span>" if required else ""}</label>'
-
-
-def field(fid, text, required=True, kind="text", hint="", half=False, auto=""):
-    attrs = f'id="{fid}" name="{fid}"' + (" required" if required else "") + (f' autocomplete="{auto}"' if auto else "")
-    if hint:
-        attrs += f' aria-describedby="{fid}-hint"'
-        hint = f'<p class="hint" id="{fid}-hint">{hint}</p>'
-    control = f"<textarea {attrs}></textarea>" if kind == "textarea" else f'<input type="{kind}" {attrs}>'
-    return f'<div class="field{" half" if half else ""}">{label(fid, text, required)}{hint}{control}</div>'
+MAIL = icon('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>')
+COPY = icon('<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/>')
 
 
-def select(fid, text, options):
-    opts = "".join(f"<option>{o}</option>" for o in options)
-    return f'<div class="field">{label(fid, text, True)}<select id="{fid}" name="{fid}" required><option value="">Select an option</option>{opts}</select></div>'
-
-
-def choices(fid, text, options):
-    items = "".join(f'<label for="{fid}-{i}"><input type="radio" id="{fid}-{i}" name="{fid}" value="{o}" required>{o}</label>' for i, o in enumerate(options))
-    return f'<fieldset><legend>{text} <span class="req">(required)</span></legend><div class="choices">{items}</div></fieldset>'
-
-
-def form(name, fields, button):
-    inner = "\n        ".join(fields)
-    return f"""<form class="reveal" method="post">
-        <input type="hidden" name="form" value="{name}">
-        <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>
-        {inner}
-        <div class="send"><button class="btn" type="submit">{button}</button><p class="status" role="status"></p></div>
-      </form>"""
+def contact(subject, body="", button="Open mail app"):
+    """The email address with a copy button and a button that opens a ready-made email."""
+    href = f"mailto:{EMAIL}?subject={quote(subject)}" + (f"&amp;body={quote(body)}" if body else "")
+    return f"""<div class="contact reveal">
+        <p class="contact-email">{MAIL}<span>{EMAIL}</span></p>
+        <div class="btn-row">
+          <button class="btn btn-sm" type="button" data-copy="{EMAIL}">{COPY}<span data-copy-label aria-live="polite">Copy email address</span></button>
+          <a class="btn btn-sm" href="{href}">{MAIL}{button}</a>
+        </div>
+      </div>"""
 
 
 # ---------------------------------------------------------------- home
@@ -125,14 +110,6 @@ videos = "\n        ".join(
     f'<a class="video" href="https://www.youtube.com/watch?v={v}" rel="noopener" aria-label="Listen to {name} on YouTube, {length}"><span class="art"><img src="assets/img/video-{img}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"><span class="play">{PLAY}</span></span><span class="name">{name}<span>{length}</span></span></a>'
     for v, img, name, length, alt, w, h in VIDEOS)
 comments = "\n        ".join(f"<figure><blockquote>{t}</blockquote><figcaption>{who}</figcaption></figure>" for t, who in COMMENTS)
-
-contact = form("Contact", [
-    field("first-name", "First Name", half=True, auto="given-name"),
-    field("last-name", "Last Name", half=True, auto="family-name"),
-    field("email", "Email", kind="email", auto="email"),
-    field("subject", "Subject"),
-    field("message", "Message", kind="textarea"),
-], "Send")
 
 page("index.html", "Focus Soundscapes Music",
      "Immersive audio and enveloping ambient music for focus, sleep and relaxation. A sound design project based in Sydney, Australia.", f"""
@@ -181,8 +158,9 @@ page("index.html", "Focus Soundscapes Music",
   <section class="band img-contact" id="contact">
     <div class="wrap">
       <h2 class="reveal">Contact</h2>
-      <p class="sub reveal">For general enquiries</p>
-      {contact}
+      <p class="sub reveal">For commissions and business enquiries</p>
+      <p class="reveal">Wallpaper requests and lessons aren’t available.</p>
+      {contact("Focus Soundscapes enquiry")}
     </div>
   </section>
 """)
@@ -232,41 +210,29 @@ page("commissions.html", "Commissions | Focus Soundscapes Music",
   </section>
 """)
 
-# ---------------------------------------------------------------- forms
+# ---------------------------------------------------------------- enquiry
 
-def form_page(file, title, description, heading, form_html, index=True):
-    page(file, title, description, f"""
+ASKS = [
+    ("Your details", "Your name, company or organisation, and a website or social profile"),
+    ("Project title", "The title or working title"),
+    ("Project type", "Video game, app, film, art installation, audiobook or other"),
+    ("Project description", "A brief explanation of your project including theme, genre &amp; scope"),
+    ("Notes", "Anything else we should know?"),
+]
+asks = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in ASKS)
+template = "\r\n\r\n".join(["Name:", "Company or organisation:", "Website or social profile:", "Project title or working title:",
+    "Project type (video game, app, film, art installation, audiobook, other):", "Project description (theme, genre and scope):", "Notes:"])
+
+page("enquiry.html", "Enquiry | Focus Soundscapes Music", "Tell us about your project and commission a bespoke soundscape.", f"""
   <section class="band top img-enquiry">
     <div class="wrap">
-      <h1 class="reveal">{heading}</h1>
-      {form_html}
+      <h1 class="reveal">Commission enquiry</h1>
+      <p class="sub reveal">Email us with a few details about your project</p>
+      <ul class="asks reveal">{asks}</ul>
+      {contact("Commission enquiry", template, "Start your email")}
     </div>
   </section>
-""", index=index)
-
-
-form_page("enquiry.html", "Enquiry | Focus Soundscapes Music", "Tell us about your project and commission a bespoke soundscape.", "Commission enquiry",
-    form("Commission enquiry", [
-        field("name", "Name", auto="name"),
-        field("email", "Email", kind="email", auto="email"),
-        field("company", "Company or organisation", required=False, auto="organization"),
-        field("website", "Website or social profile", required=False),
-        field("project-title", "Project title or working title"),
-        select("project-type", "Project type", ["Video game", "App", "Film", "Art installation", "Audiobook", "Other"]),
-        field("project-description", "Project description", kind="textarea", hint="Give a brief explanation of your project including theme, genre &amp; scope"),
-        field("notes", "Notes", required=False, kind="textarea", hint="Anything else we should know?"),
-    ], "Submit"))
-
-LEVELS = ["None", "1-12 months", "1-5 years", "5+ years"]
-form_page("acs-enquiry.html", "ACS Enquiry | Focus Soundscapes Music", "Apply for Ambient Content System.", "Ambient Content System Application",
-    form("ACS application", [
-        field("first-name", "First Name", auto="given-name"),
-        field("email", "Email", kind="email", auto="email"),
-        choices("sound-experience", "Your sound production experience", LEVELS),
-        choices("vfx-experience", "Your VFX experience", LEVELS),
-        field("youtube-channel", "Your YouTube channel", required=False, hint="(if you don't have a YouTube channel, leave blank)"),
-        field("learning-goal", "What are you hoping to learn from ACS?", kind="textarea"),
-    ], "Submit"))
+""")
 
 # ---------------------------------------------------------------- closed, 404, /home
 
@@ -282,6 +248,7 @@ def notice(file, title, heading, base="", button="Return to home"):
 
 
 notice("ambientcontentsystem.html", "ACS Closed | Focus Soundscapes Music", "This feature is now closed")
+notice("acs-enquiry.html", "ACS Closed | Focus Soundscapes Music", "This feature is now closed")
 notice("404.html", "Page not found | Focus Soundscapes Music", "This page doesn’t exist", base="/")
 (ROOT / "home.html").write_text(f'<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Focus Soundscapes Music</title>\n<link rel="canonical" href="{SITE_URL}/">\n<meta http-equiv="refresh" content="0; url=index.html">\n<a href="index.html">Focus Soundscapes home</a>\n</html>\n', encoding="utf-8")
 
@@ -322,6 +289,6 @@ page("terms-of-purchase.html", "Terms of Purchase | Focus Soundscapes Music", "T
   </div>
 """)
 
-urls = ["/", "/commissions", "/enquiry", "/acs-enquiry", "/terms-of-purchase"]
+urls = ["/", "/commissions", "/enquiry", "/terms-of-purchase"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
