@@ -109,7 +109,7 @@ COMMENTS = [
 videos = "\n        ".join(
     f'<a class="video" href="https://www.youtube.com/watch?v={v}" rel="noopener" aria-label="Listen to {name} on YouTube, {length}"><span class="art"><img src="assets/img/video-{img}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"><span class="play">{PLAY}</span></span><span class="name">{name}<span>{length}</span></span></a>'
     for v, img, name, length, alt, w, h in VIDEOS)
-comments = "\n        ".join(f"<figure><blockquote>{t}</blockquote><figcaption>{who}</figcaption></figure>" for t, who in COMMENTS)
+comments = "\n        ".join(f"<figure><blockquote>“{t}”</blockquote><figcaption>{who}</figcaption></figure>" for t, who in COMMENTS)
 
 page("index.html", "Focus Soundscapes Music",
      "Immersive audio and enveloping ambient music for focus, sleep and relaxation. A sound design project based in Sydney, Australia.", f"""
