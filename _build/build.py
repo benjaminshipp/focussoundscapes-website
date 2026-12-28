@@ -2,7 +2,7 @@
 """Builds the Focus Soundscapes website into the folder above this one.
 
 Edit the text in this file, then run:  python3 _build/build.py
-Pages are flat files (commissions.html), which GitHub Pages also serves at /commissions,
+Pages are flat files (terms-of-purchase.html), which GitHub Pages also serves at /terms-of-purchase,
 so every address matches the old site.
 """
 import hashlib
@@ -61,7 +61,6 @@ def page(file, title, description, body, base="", index=True):
   <div class="wrap">
     <span>&copy; 2026 Focus Soundscapes</span>
     <nav aria-label="Footer">
-      <a href="{base}commissions.html">Commissions</a>
       <a href="{base}index.html#contact">Contact</a>
       <a href="{YOUTUBE}" rel="noopener">YouTube</a>
     </nav>
@@ -80,14 +79,14 @@ MAIL = icon('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 
 COPY = icon('<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/>')
 
 
-def contact(subject, body="", button="Open mail app"):
-    """The email address with a copy button and a button that opens a ready-made email."""
-    href = f"mailto:{EMAIL}?subject={quote(subject)}" + (f"&amp;body={quote(body)}" if body else "")
+def contact(subject):
+    """The email address with a copy button and a button that opens the visitor's mail app."""
+    href = f"mailto:{EMAIL}?subject={quote(subject)}"
     return f"""<div class="contact reveal">
         <p class="contact-email">{MAIL}<span>{EMAIL}</span></p>
         <div class="btn-row">
           <button class="btn btn-sm" type="button" data-copy="{EMAIL}">{COPY}<span data-copy-label aria-live="polite">Copy email address</span></button>
-          <a class="btn btn-sm" href="{href}">{MAIL}{button}</a>
+          <a class="btn btn-sm" href="{href}">{MAIL}Open mail app</a>
         </div>
       </div>"""
 
@@ -118,7 +117,7 @@ page("index.html", "Focus Soundscapes Music",
       <h1 class="reveal">Alternate states through frequencies…</h1>
       <p class="reveal">Focus Soundscapes (FS) is a sound design project based in Sydney, Australia that produces immersive audio and enveloping ambient music with various sonic qualities which have been proven to boost listener productivity, aid sleep &amp; promote relaxation.</p>
       <p class="reveal">The project provides thousands of hours of ambient audio, all originally produced with over ten years of production experience.</p>
-      <div class="btn-row reveal"><a class="btn" href="commissions.html">Commissions</a><a class="btn" href="https://focusyn.audio/app" rel="noopener">iOS app</a></div>
+      <div class="btn-row reveal"><a class="btn" href="https://focusyn.audio/app" rel="noopener">iOS app</a></div>
     </div>
   </section>
 
@@ -160,75 +159,6 @@ page("index.html", "Focus Soundscapes Music",
       <h2 class="reveal">Contact</h2>
       <p class="sub reveal">For business and general enquiries</p>
       {contact("Focus Soundscapes enquiry")}
-    </div>
-  </section>
-""")
-
-# ---------------------------------------------------------------- commissions
-
-INCLUDED = [
-    ("One-on-one updates", "Direct communication during the production process including scheduled check-ins and project updates", '<path d="M4 5.5h16v10.5H11L6.5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
-    ("Creative direction", "Custom sound design, composition, length, alternate versions &amp; sonic palette to fit your vision for the commission", '<path d="M2.5 12h2M7 8v8M11 4.5v15M15 8.5v7M19 6v12M21.5 12h0"/>'),
-    ("Preferential mixing", "Professional mixing &amp; mastering stage optimised for your use case including loudness &amp; EQ preferences", '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 9h4M10 15h4M16 7h4"/>'),
-    ("Commercial licensing options", "Perpetual worldwide commercial licensing in your name for the final result", '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5.2 5 11.8 0 17M12 3.5c-5 5.2-5 11.8 0 17"/>'),
-    ("Deliverable revisions", "One revision round for each individual deliverable version", '<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9"/><path d="M19.5 4.5V9H15"/>'),
-    ("Custom formatting", "Delivery in your preferred format, sample rate &amp; bit depth", '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 14h1.500M12 11.500v5M15 13v2"/>'),
-]
-included = "\n      ".join(f'<div class="reveal">{icon(p)}<h3>{t}</h3><p>{d}</p></div>' for t, d, p in INCLUDED)
-
-page("commissions.html", "Commissions | Focus Soundscapes Music",
-     "Bespoke soundscape commissions for video games, apps, films, digital installations and other creative projects.", f"""
-  <section class="hero img-commissions">
-    <div class="wrap">
-      <h1 class="reveal">Tailored to your sonic vision</h1>
-      <p class="reveal">The lead producer behind Focus Soundscapes, Ben Shipp, provides bespoke soundscape commissions for video games, apps, films, digital installations &amp; other creative projects.</p>
-      <p class="reveal">Your project's concept is placed at the forefront of consideration when producing the audio. During the process, every detail, from the sonic landscape and composition to the final mix, is carefully considered to bring you the atmosphere you're after.</p>
-    </div>
-  </section>
-
-  <section class="wrap included">
-    <h2 class="reveal">What’s included:</h2>
-    <div class="grid">
-      {included}
-    </div>
-  </section>
-
-  <section class="band img-pads">
-    <div class="wrap">
-      <p class="reveal">Final pricing depends on the scope, duration and amount of versions required</p>
-      <p class="sub reveal">Millions of listeners have already explored the sonic worlds of Focus Soundscapes</p>
-      <h2 class="reveal">Be the next project that amplifies immersion</h2>
-      <div class="reveal"><a class="btn" href="enquiry.html">Enquire now</a></div>
-    </div>
-  </section>
-
-  <section class="wrap quotes" aria-label="Testimonials">
-    <figure class="reveal"><blockquote>“The audio he generated was perfectly suited for the scene, and his attention to detail was excellent.”</blockquote><figcaption>Brian, ZenTube.com</figcaption></figure>
-    <figure class="reveal"><blockquote>“He brings a high level of creativity and efficiency to any project, and his eagerness to explore new approaches made the entire sound design process exciting and truly collaborative. Combining our different perspectives felt completely natural. I highly recommend working with him!”</blockquote><figcaption>Orlando Orsen, Ethereal Odyssey</figcaption></figure>
-    <div class="back reveal"><a class="btn" href="index.html">Return to Home</a></div>
-  </section>
-""")
-
-# ---------------------------------------------------------------- enquiry
-
-ASKS = [
-    "Your name, company or organisation, and a website or social profile",
-    "Project title or working title",
-    "Project type, such as a video game, app, film, art installation or audiobook",
-    "A brief explanation of your project including theme, genre &amp; scope",
-    "Anything else we should know",
-]
-asks = "".join(f"<li>{a}</li>" for a in ASKS)
-template = "\r\n\r\n".join(["Name:", "Company or organisation:", "Website or social profile:", "Project title or working title:",
-    "Project type (video game, app, film, art installation, audiobook, other):", "Project description (theme, genre and scope):", "Notes:"])
-
-page("enquiry.html", "Enquiry | Focus Soundscapes Music", "Tell us about your project and commission a bespoke soundscape.", f"""
-  <section class="band top img-enquiry">
-    <div class="wrap">
-      <h1 class="reveal">Commission enquiry</h1>
-      <p class="sub reveal">Email us with these details about your project</p>
-      <ul class="asks reveal">{asks}</ul>
-      {contact("Commission enquiry", template, "Start your email")}
     </div>
   </section>
 """)
@@ -288,6 +218,6 @@ page("terms-of-purchase.html", "Terms of Purchase | Focus Soundscapes Music", "T
   </div>
 """)
 
-urls = ["/", "/commissions", "/enquiry", "/terms-of-purchase"]
+urls = ["/", "/terms-of-purchase"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
